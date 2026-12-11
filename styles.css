@@ -190,3 +190,8 @@ dialog#lightbox::backdrop { background: rgba(43, 18, 25, .82); }
   border: 2px solid #ffffff; background: transparent; color: #ffffff; }
 .lightbox-bar button:hover { background: #ffffff; color: #2b1219; }
 #lightbox :focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+
+/* ---------- Logo in header ---------- */
+.brand { display: block; line-height: 0; }
+.brand img { display: block; height: 100px; width: auto; }
+@media (max-width: 560px) { .brand img { height: 78px; } }
