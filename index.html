@@ -35,10 +35,9 @@
             <a class="btn ghost" href="gallery.html">See the work</a>
           </div>
         </div>
-        <div class="hero-photos" aria-hidden="false">
-          <!-- TODO: replace each .ph div with <img src="photos/your-photo.jpg" alt="Describe the photo"> -->
-          <div class="arch"><div class="ph">Photo coming soon</div></div>
-          <div class="arch"><div class="ph">Photo coming soon</div></div>
+        <!-- Carousel of up to 5 photos, filled from the photos folder (see carousel.js). -->
+        <div class="carousel" id="carousel" role="region" aria-roledescription="carousel" aria-label="Recent work">
+          <div class="carousel-track"><figure class="slide"><div class="arch wide"><div class="ph">Photo coming soon</div></div></figure></div>
         </div>
       </div>
     </section>
@@ -104,7 +103,7 @@
       </div>
       <div>
         <!-- TODO: add Magda's real phone number and confirm the email address (email already set to magda@magdaalterations.com) -->
-        <p>Phone: [add phone number]</p>
+        <p>Phone: <a href="tel:+14803187782">(480) 318-7782</a></p>
         <p>Email: <a href="mailto:magda@magdaalterations.com">magda@magdaalterations.com</a></p>
       </div>
       <div>
@@ -114,5 +113,7 @@
     </div>
   </footer>
   <script src="site.js"></script>
+  <script src="photos.js"></script>
+  <script src="carousel.js"></script>
 </body>
 </html>

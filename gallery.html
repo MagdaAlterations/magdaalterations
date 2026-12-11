@@ -27,16 +27,19 @@
   <main>
     <section class="section">
       <div class="wrap">
-        <div class="section-head">
-          <h1>Gallery</h1>
-          <p class="lede">A look at recent work. Photos are on their way.</p>
+        <div class="profile">
+          <!-- Put Magda's headshot in the images folder as headshot.jpg -->
+          <div class="arch headshot"><div class="ph">Headshot</div><img src="images/headshot.jpg" alt="Portrait of Magda" onerror="this.remove()"></div>
+          <div>
+            <h1>Gallery</h1>
+            <p class="lede" id="gallery-intro">A look at recent work. Photos are on their way.</p>
+          </div>
         </div>
         <!--
-          TODO: for each photo, replace the <div class="ph"> line with:
-          <img src="photos/file-name.jpg" alt="Short description of the garment" loading="lazy">
-          and update the figcaption. Add or remove <figure> blocks freely.
+          The gallery fills itself from the "photos" folder in the repo (see gallery.js).
+          The placeholder tiles below show only until the first photo is uploaded.
         -->
-        <div class="gallery">
+        <div class="gallery" id="gallery">
           <figure><div class="arch tall"><div class="ph">Photo coming soon</div></div><figcaption>Bridal gown fitting</figcaption></figure>
           <figure><div class="arch tall"><div class="ph">Photo coming soon</div></div><figcaption>Quinceañera ball gown</figcaption></figure>
           <figure><div class="arch tall"><div class="ph">Photo coming soon</div></div><figcaption>Men's suit tailoring</figcaption></figure>
@@ -44,6 +47,7 @@
           <figure><div class="arch tall"><div class="ph">Photo coming soon</div></div><figcaption>Custom design</figcaption></figure>
           <figure><div class="arch tall"><div class="ph">Photo coming soon</div></div><figcaption>Bridesmaid dresses</figcaption></figure>
         </div>
+        <nav class="pager" id="pager" aria-label="Gallery pages" hidden></nav>
         <div class="btn-row"><a class="btn" href="request.html">Request a quote</a></div>
       </div>
     </section>
@@ -56,7 +60,7 @@
         <p>Custom tailoring, bridal and formal wear.</p>
       </div>
       <div>
-        <p>Phone: [add phone number]</p>
+        <p>Phone: <a href="tel:+14803187782">(480) 318-7782</a></p>
         <p>Email: <a href="mailto:magda@magdaalterations.com">magda@magdaalterations.com</a></p>
       </div>
       <div>
@@ -65,6 +69,17 @@
       </div>
     </div>
   </footer>
+  <dialog id="lightbox" aria-label="Photo viewer">
+    <img src="" alt="">
+    <p class="lightbox-caption"></p>
+    <div class="lightbox-bar">
+      <button type="button" class="lightbox-prev">Previous</button>
+      <button type="button" class="lightbox-close">Close</button>
+      <button type="button" class="lightbox-next">Next</button>
+    </div>
+  </dialog>
   <script src="site.js"></script>
+  <script src="photos.js"></script>
+  <script src="gallery.js"></script>
 </body>
 </html>
