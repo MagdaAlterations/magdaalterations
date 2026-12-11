@@ -8,8 +8,7 @@
   var DELAY = 5000;
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var PLACEHOLDERS = ["Bridal gowns", "Quinceañera dresses", "Men's suits", "Sweet sixteen dresses", "Custom designs"]
-    .map(function (c) { return { src: null, caption: c }; });
+  var PLACEHOLDERS = T("carouselPlaceholders").map(function (c) { return { src: null, caption: c }; });
 
   var track, dotsBox, pauseBtn, slides = [], dots = [], index = 0, timer = null, paused = reduceMotion, userStopped = false;
 
@@ -26,13 +25,13 @@
 
     track = el("div", "carousel-track");
     track.tabIndex = 0;
-    track.setAttribute("aria-label", "Photos of recent work");
+    track.setAttribute("aria-label", T("carouselTrack"));
 
     items.forEach(function (item, i) {
       var figure = el("figure", "slide");
       figure.setAttribute("role", "group");
-      figure.setAttribute("aria-roledescription", "slide");
-      figure.setAttribute("aria-label", (i + 1) + " of " + items.length);
+      figure.setAttribute("aria-roledescription", T("slide"));
+      figure.setAttribute("aria-label", T("slideOf", { i: i + 1, n: items.length }));
       var frame = el("div", "arch wide");
       if (item.src) {
         var img = document.createElement("img");
@@ -41,7 +40,7 @@
         if (i > 0) img.loading = "lazy";
         frame.appendChild(img);
       } else {
-        frame.appendChild(el("div", "ph", "Photo coming soon"));
+        frame.appendChild(el("div", "ph", T("photoSoon")));
       }
       figure.appendChild(frame);
       figure.appendChild(el("figcaption", "", item.caption));
@@ -51,23 +50,23 @@
 
     var controls = el("div", "carousel-controls");
     var prev = el("button", "carousel-btn", "‹");
-    prev.type = "button"; prev.setAttribute("aria-label", "Previous photo");
+    prev.type = "button"; prev.setAttribute("aria-label", T("prevPhoto"));
     var next = el("button", "carousel-btn", "›");
-    next.type = "button"; next.setAttribute("aria-label", "Next photo");
+    next.type = "button"; next.setAttribute("aria-label", T("nextPhoto"));
 
     dotsBox = el("div", "carousel-dots");
     items.forEach(function (item, i) {
       var dot = el("button", "carousel-dot");
       dot.type = "button";
-      dot.setAttribute("aria-label", "Show photo " + (i + 1));
+      dot.setAttribute("aria-label", T("showPhoto", i + 1));
       dot.addEventListener("click", function () { stopAuto(); goTo(i); });
       dotsBox.appendChild(dot);
       dots.push(dot);
     });
 
-    pauseBtn = el("button", "carousel-pause", paused ? "Play" : "Pause");
+    pauseBtn = el("button", "carousel-pause", paused ? T("play") : T("pause"));
     pauseBtn.type = "button";
-    pauseBtn.setAttribute("aria-label", paused ? "Start automatic slideshow" : "Pause automatic slideshow");
+    pauseBtn.setAttribute("aria-label", paused ? T("playLabel") : T("pauseLabel"));
 
     prev.addEventListener("click", function () { stopAuto(); goTo(index - 1); });
     next.addEventListener("click", function () { stopAuto(); goTo(index + 1); });
@@ -120,8 +119,8 @@
 
   function setPauseLabel() {
     if (!pauseBtn) return;
-    pauseBtn.textContent = paused ? "Play" : "Pause";
-    pauseBtn.setAttribute("aria-label", paused ? "Start automatic slideshow" : "Pause automatic slideshow");
+    pauseBtn.textContent = paused ? T("play") : T("pause");
+    pauseBtn.setAttribute("aria-label", paused ? T("playLabel") : T("pauseLabel"));
   }
 
   function start() {

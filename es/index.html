@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magda's Designs &amp; Alterations | Novias, Quinceañeras y Ropa a la Medida</title>
+  <meta name="description" content="Vestidos de novia, quinceañera y sweet sixteen, trajes para hombre y arreglos a la medida, ajustados a mano. Solicite una cotización con Magda's Designs and Alterations.">
+  <link rel="canonical" href="https://magdaalterations.com/es/">
+  <link rel="alternate" hreflang="es" href="https://magdaalterations.com/es/">
+  <link rel="alternate" hreflang="en" href="https://magdaalterations.com/">
+  <link rel="alternate" hreflang="x-default" href="https://magdaalterations.com/">
+  <link rel="preload" href="../fonts/playfair-display-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="lang-switch" role="group" aria-label="Language / Idioma">
+        <a href="../index.html" lang="en" hreflang="en" aria-label="View this site in English">EN</a>
+        <span aria-current="true"><span lang="es">ES</span></span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="../images/logo.png" alt="Magda's Design and Alterations" width="640" height="325"></a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="galeria.html">Galería</a>
+        <a href="sobre-mi.html">Sobre mí</a>
+        <a class="nav-cta" href="cotizar.html">Cotizar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Hecho a su medida, hasta la última <em>puntada.</em></h1>
+          <p class="lede">Vestidos de novia, quinceañeras, sweet sixteen, trajes para hombre y arreglos de todo tipo, medidos, entallados y cosidos a mano.</p>
+          <div class="btn-row">
+            <a class="btn" href="cotizar.html">Solicitar cotización</a>
+            <a class="btn ghost" href="galeria.html">Ver trabajos</a>
+          </div>
+        </div>
+        <!-- Carrusel de hasta 5 fotos, se llena desde la carpeta photos (ver carousel.js). -->
+        <div class="carousel" id="carousel" role="region" aria-roledescription="carrusel" aria-label="Trabajos recientes">
+          <div class="carousel-track"><figure class="slide"><div class="arch wide"><div class="ph">Foto próximamente</div></div></figure></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonios: se llenan desde reviews.json (ver reviews.js). Ocultos hasta que el archivo tenga reseñas. -->
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="reviews-title">Lo que dicen nuestros clientes</h2>
+          <p class="rating" id="reviews-rating" hidden></p>
+        </div>
+        <div class="review-track" id="review-track" tabindex="0" aria-label="Reseñas de clientes"></div>
+        <div class="btn-row review-actions">
+          <a class="btn ghost" id="reviews-all" href="#" target="_blank" rel="noopener" hidden>Leer todas las reseñas en Google</a>
+          <a class="btn ghost" id="reviews-write" href="#" target="_blank" rel="noopener" hidden>Dejar una reseña</a>
+          <div class="review-nav">
+            <button type="button" class="review-arrow" id="reviews-prev" aria-label="Reseñas anteriores" hidden>&#8249;</button>
+            <button type="button" class="review-arrow" id="reviews-next" aria-label="Reseñas siguientes" hidden>&#8250;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Lo que confeccionamos y arreglamos</h2>
+          <p class="lede">Si se usa, se puede ajustar. Estas son las prendas en las que más trabajamos.</p>
+        </div>
+        <ul class="service-list">
+          <li>
+            <h3>Novias</h3>
+            <p>Vestidos, velos y vestidos de damas de honor, ajustados para que pueda caminar, bailar y sentarse con comodidad todo el día.</p>
+          </li>
+          <li>
+            <h3>Quinceañeras y Sweet Sixteen</h3>
+            <p>Vestidos de gala y de fiesta arreglados o hechos a su diseño, listos a tiempo para el gran día.</p>
+          </li>
+          <li>
+            <h3>Trajes para hombre</h3>
+            <p>Sacos, pantalones y chalecos ajustados para una línea impecable, desde bodas hasta el uso diario.</p>
+          </li>
+          <li>
+            <h3>Arreglos para mujer y diseños a la medida</h3>
+            <p>Dobladillos, cinturas, cierres, reparaciones y piezas únicas hechas con su tela o la nuestra.</p>
+          </li>
+        </ul>
+        <div class="btn-row"><a class="btn ghost" href="servicios.html">Todos los servicios</a></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Cómo funciona</h2>
+        </div>
+        <ol class="steps">
+          <li><h3>Envíe su solicitud</h3><p>Cuéntenos qué necesita y para cuándo. Si tiene una foto, envíela por correo.</p></li>
+          <li><h3>Revisamos la prenda</h3><p>Cada trabajo se cotiza después de ver la tela y sentir la confección, para que el precio sea justo.</p></li>
+          <li><h3>Pruebas</h3><p>Marcamos, ajustamos y probamos hasta que quede perfecto.</p></li>
+          <li><h3>Recoja su prenda</h3><p>Su prenda queda planchada, terminada y lista antes de su fecha límite.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section tint">
+      <div class="wrap">
+        <div class="note">
+          <h2>¿Tiene un evento próximo?</h2>
+          <p>Díganos la fecha y le diremos si es posible. Los trabajos de novia y de quinceañera se reservan con anticipación, así que entre más pronto nos escriba, mejor.</p>
+          <div class="btn-row"><a class="btn" href="cotizar.html">Solicitar cotización</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p><strong>Magda's Designs &amp; Alterations</strong></p>
+        <p>Ropa a la medida, vestidos de novia y de gala.</p>
+      </div>
+      <div>
+        <p>Teléfono: <a href="tel:+14803187782">(480) 318-7782</a></p>
+        <p>Correo: <a href="mailto:magda@magdaalterations.com">magda@magdaalterations.com</a></p>
+      </div>
+      <div>
+        <p><a href="cotizar.html">Solicitar cotización</a></p>
+        <p>&copy; <span id="year">2026</span> Magda's Designs &amp; Alterations</p>
+      </div>
+    </div>
+  </footer>
+  <script src="../i18n.js"></script>
+  <script src="../site.js"></script>
+  <script src="../photos.js"></script>
+  <script src="../carousel.js"></script>
+  <script src="../reviews.js"></script>
+</body>
+</html>

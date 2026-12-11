@@ -32,7 +32,7 @@
       var button = document.createElement("button");
       button.type = "button";
       button.className = "thumb";
-      button.setAttribute("aria-label", "View larger: " + photo.caption);
+      button.setAttribute("aria-label", T("viewLarger") + photo.caption);
       var frame = document.createElement("div");
       frame.className = "arch";
       var img = document.createElement("img");
@@ -68,9 +68,9 @@
       b.addEventListener("click", function () { location.hash = "page-" + target; });
       pager.appendChild(b);
     }
-    item("Previous", page - 1, "Previous page", page === 1, false);
-    for (var n = 1; n <= total; n++) item(String(n), n, "Page " + n, false, n === page);
-    item("Next", page + 1, "Next page", page === total, false);
+    item(T("previous"), page - 1, T("prevPage"), page === 1, false);
+    for (var n = 1; n <= total; n++) item(String(n), n, T("pageN", n), false, n === page);
+    item(T("next"), page + 1, T("nextPage"), page === total, false);
   }
 
   function show(scroll) {
@@ -110,7 +110,7 @@
   window.MagdaPhotos.load(function (list) {
     if (!list) return; // keep the placeholder tiles
     photos = list;
-    if (intro) intro.textContent = "A look at recent work. Tap a photo to see it larger.";
+    if (intro) intro.textContent = T("galleryIntro");
     show(false);
   });
 })();

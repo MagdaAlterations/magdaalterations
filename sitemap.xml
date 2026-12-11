@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://magdaalterations.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://magdaalterations.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://magdaalterations.com/es/"/>
+  </url>
+  <url>
+    <loc>https://magdaalterations.com/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://magdaalterations.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://magdaalterations.com/es/"/>
+  </url>
+  <url>
+    <loc>https://magdaalterations.com/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://magdaalterations.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://magdaalterations.com/es/servicios.html"/>
+  </url>
+  <url>
+    <loc>https://magdaalterations.com/es/servicios.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://magdaalterations.com/services.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://magdaalterations.com/es/servicios.html"/>
+  </url>
+  <url>
+    <loc>https://magdaalterations.com/gallery.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://magdaalterations.com/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://magdaalterations.com/es/galeria.html"/>
+  </url>
+  <url>
+    <loc>https://magdaalterations.com/es/galeria.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://magdaalterations.com/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://magdaalterations.com/es/galeria.html"/>
+  </url>
+  <url>
+    <loc>https://magdaalterations.com/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://magdaalterations.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://magdaalterations.com/es/sobre-mi.html"/>
+  </url>
+  <url>
+    <loc>https://magdaalterations.com/es/sobre-mi.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://magdaalterations.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://magdaalterations.com/es/sobre-mi.html"/>
+  </url>
+  <url>
+    <loc>https://magdaalterations.com/request.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://magdaalterations.com/request.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://magdaalterations.com/es/cotizar.html"/>
+  </url>
+  <url>
+    <loc>https://magdaalterations.com/es/cotizar.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://magdaalterations.com/request.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://magdaalterations.com/es/cotizar.html"/>
+  </url>
+</urlset>

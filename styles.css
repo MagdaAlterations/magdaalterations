@@ -213,6 +213,22 @@ dialog#lightbox::backdrop { background: rgba(43, 18, 25, .82); }
 .review-nav { display: flex; gap: .6rem; margin-left: auto; }
 .review-nav:has(.review-arrow[hidden]) { display: none; }
 
+/* ---------- Language switch and Spanish suggestion banner ---------- */
+.topbar { background: var(--paper); }
+.topbar .wrap { display: flex; justify-content: flex-end; padding-block: .6rem .15rem; }
+.lang-switch { display: inline-flex; border: 2px solid var(--garnet); border-radius: 999px; overflow: hidden; background: var(--paper); }
+.lang-switch > a, .lang-switch > span { display: flex; align-items: center; justify-content: center; min-width: 3.1rem; min-height: 2.2rem;
+  padding: 0 .9rem; font-size: .9rem; font-weight: 600; letter-spacing: .08em; text-decoration: none; }
+.lang-switch > a { color: var(--garnet); }
+.lang-switch > a:hover { background: var(--blush); color: var(--garnet-dark); }
+.lang-switch > [aria-current="true"] { background: var(--garnet); color: var(--white); }
+.lang-switch > a:focus-visible { outline-offset: -5px; border-radius: 999px; }
+.lang-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 1rem; padding: .6rem 3rem .6rem 1rem;
+  position: relative; background: var(--blush); border-bottom: var(--stitch); color: var(--ink); font-size: 1rem; }
+.lang-banner .btn { padding: .4rem 1.1rem; font-size: .95rem; }
+.lang-close { position: absolute; right: .5rem; top: 50%; translate: 0 -50%; width: 2.75rem; height: 2.75rem; border: 0; background: transparent;
+  color: var(--garnet); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+
 /* ---------- Responsive ---------- */
 /* Grid children may shrink, so nothing pushes the page wider than the screen. */
 .hero .wrap > *, .about > *, .request > *, .site-footer .wrap > * { min-width: 0; }
@@ -239,7 +255,8 @@ dialog#lightbox::backdrop { background: rgba(43, 18, 25, .82); }
   .brand { order: 1; }
   .site-nav { display: contents; }
   .site-nav .nav-cta { order: 2; }
-  .site-nav a:not(.nav-cta) { order: 4; display: flex; align-items: center; min-height: 44px; padding: 0 .1rem; }
+  .site-header .wrap { column-gap: .5rem; }
+  .site-nav a:not(.nav-cta) { order: 4; display: flex; align-items: center; min-height: 44px; padding: 0 .05rem; font-size: .95rem; }
 
   /* Buttons fill the width so they line up with the text above them. */
   .btn-row { flex-direction: column; }
@@ -265,4 +282,19 @@ dialog#lightbox::backdrop { background: rgba(43, 18, 25, .82); }
 }
 @media (max-width: 400px) {
   .carousel-bar { flex-wrap: wrap; justify-content: center; }
+}
+@media (max-width: 400px) {
+  .site-nav a:not(.nav-cta) { font-size: .9rem; }
+}
+@media (max-width: 400px) {
+  .brand img { height: 68px; }
+  .site-nav .nav-cta { padding: .5rem 1rem; font-size: .95rem; }
+}
+@media (max-width: 340px) {
+  .brand img { height: 58px; }
+  .site-nav .nav-cta { padding: .45rem .8rem; font-size: .9rem; }
+  .site-nav a:not(.nav-cta) { font-size: .84rem; }
+}
+@media (max-width: 560px) {
+  .lang-switch > a, .lang-switch > span { min-height: 2.5rem; }
 }

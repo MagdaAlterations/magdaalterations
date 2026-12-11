@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galería | Magda's Designs &amp; Alterations</title>
+  <meta name="description" content="Un vistazo a trabajos recientes de novias, quinceañeras, sweet sixteen y sastrería de Magda's Designs and Alterations.">
+  <link rel="canonical" href="https://magdaalterations.com/es/galeria.html">
+  <link rel="alternate" hreflang="es" href="https://magdaalterations.com/es/galeria.html">
+  <link rel="alternate" hreflang="en" href="https://magdaalterations.com/gallery.html">
+  <link rel="alternate" hreflang="x-default" href="https://magdaalterations.com/gallery.html">
+  <link rel="preload" href="../fonts/playfair-display-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="lang-switch" role="group" aria-label="Language / Idioma">
+        <a href="../gallery.html" lang="en" hreflang="en" aria-label="View this site in English">EN</a>
+        <span aria-current="true"><span lang="es">ES</span></span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="../images/logo.png" alt="Magda's Design and Alterations" width="640" height="325"></a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="galeria.html" aria-current="page">Galería</a>
+        <a href="sobre-mi.html">Sobre mí</a>
+        <a class="nav-cta" href="cotizar.html">Cotizar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h1>Galería</h1>
+          <p class="lede" id="gallery-intro">Un vistazo a trabajos recientes. Las fotos vienen en camino.</p>
+        </div>
+        <!-- La galería se llena sola desde la carpeta photos del repositorio (ver gallery.js). -->
+        <div class="gallery" id="gallery">
+          <figure><div class="arch tall"><div class="ph">Foto próximamente</div></div><figcaption>Ajuste de vestido de novia</figcaption></figure>
+          <figure><div class="arch tall"><div class="ph">Foto próximamente</div></div><figcaption>Vestido de quinceañera</figcaption></figure>
+          <figure><div class="arch tall"><div class="ph">Foto próximamente</div></div><figcaption>Sastrería para hombre</figcaption></figure>
+          <figure><div class="arch tall"><div class="ph">Foto próximamente</div></div><figcaption>Vestido de sweet sixteen</figcaption></figure>
+          <figure><div class="arch tall"><div class="ph">Foto próximamente</div></div><figcaption>Diseño a la medida</figcaption></figure>
+          <figure><div class="arch tall"><div class="ph">Foto próximamente</div></div><figcaption>Vestidos de damas de honor</figcaption></figure>
+        </div>
+        <nav class="pager" id="pager" aria-label="Páginas de la galería" hidden></nav>
+        <div class="btn-row"><a class="btn" href="cotizar.html">Solicitar cotización</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p><strong>Magda's Designs &amp; Alterations</strong></p>
+        <p>Ropa a la medida, vestidos de novia y de gala.</p>
+      </div>
+      <div>
+        <p>Teléfono: <a href="tel:+14803187782">(480) 318-7782</a></p>
+        <p>Correo: <a href="mailto:magda@magdaalterations.com">magda@magdaalterations.com</a></p>
+      </div>
+      <div>
+        <p><a href="cotizar.html">Solicitar cotización</a></p>
+        <p>&copy; <span id="year">2026</span> Magda's Designs &amp; Alterations</p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" aria-label="Visor de fotos">
+    <img src="" alt="">
+    <p class="lightbox-caption"></p>
+    <div class="lightbox-bar">
+      <button type="button" class="lightbox-prev">Anterior</button>
+      <button type="button" class="lightbox-close">Cerrar</button>
+      <button type="button" class="lightbox-next">Siguiente</button>
+    </div>
+  </dialog>
+  <script src="../i18n.js"></script>
+  <script src="../site.js"></script>
+  <script src="../photos.js"></script>
+  <script src="../gallery.js"></script>
+</body>
+</html>

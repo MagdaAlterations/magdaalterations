@@ -8,10 +8,12 @@ var GITHUB_BRANCH = "main";
 var PHOTO_FOLDER = "photos";
 
 (function () {
+  // Folder this script lives in, so paths work from any page (including the /es/ pages).
+  var BASE = (document.currentScript && document.currentScript.src || "").replace(/[^\/]*$/, "");
   var IMAGE_EXT = /\.(jpe?g|png|webp|gif|avif)$/i;
   var CACHE_KEY = "magda-photos-v2";
 
-  function caption(fileName) {
+  function fallbackCaption(fileName) {
     var text = fileName
       .replace(/\.[^.]+$/, "")             // remove extension
       .replace(/^featured[-_\s]*/i, "")    // remove the "featured" tag
@@ -19,7 +21,14 @@ var PHOTO_FOLDER = "photos";
       .replace(/[-_]+/g, " ")              // dashes and underscores become spaces
       .replace(/\s+/g, " ")
       .trim();
-    return text ? text.charAt(0).toUpperCase() + text.slice(1) : "Photo";
+    return text ? text.charAt(0).toUpperCase() + text.slice(1) : T("photo");
+  }
+
+  // Optional captions.json: { "file-name.jpg": { "en": "...", "es": "..." } }
+  var captionList = {};
+  function caption(fileName) {
+    var entry = captionList[fileName];
+    return (entry && (entry[MagdaLang] || entry.en)) || fallbackCaption(fileName);
   }
 
   function toPhotos(files) {
@@ -32,7 +41,7 @@ var PHOTO_FOLDER = "photos";
       })
       .map(function (f) {
         return {
-          src: PHOTO_FOLDER + "/" + encodeURIComponent(f.name),
+          src: BASE + PHOTO_FOLDER + "/" + encodeURIComponent(f.name),
           caption: caption(f.name),
           featured: /^featured/i.test(f.name)
         };
@@ -47,8 +56,17 @@ var PHOTO_FOLDER = "photos";
     return null;
   }
 
+  function loadCaptions(done) {
+    fetch(BASE + "captions.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (c) { captionList = c || {}; done(); })
+      .catch(function () { done(); });
+  }
+
   // load(callback): callback receives a list of {src, caption, featured}, or null when there are no photos yet.
-  function load(callback) {
+  function load(callback) { loadCaptions(function () { loadPhotos(callback); }); }
+
+  function loadPhotos(callback) {
     if (GITHUB_USER.indexOf("YOUR-") === 0 || GITHUB_REPO.indexOf("YOUR-") === 0) { callback(null); return; }
 
     var cached = readCache();
@@ -72,5 +90,5 @@ var PHOTO_FOLDER = "photos";
       .catch(function () { callback(null); });
   }
 
-  window.MagdaPhotos = { load: load };
+  window.MagdaPhotos = { load: load, base: BASE };
 })();

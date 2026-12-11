@@ -16,7 +16,7 @@
     var n = Math.max(0, Math.min(5, Math.round(Number(count) || 0)));
     var s = el("span", "stars", "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n));
     s.setAttribute("role", "img");
-    s.setAttribute("aria-label", n + " out of 5 stars");
+    s.setAttribute("aria-label", T("starsLabel", n));
     return s;
   }
 
@@ -27,7 +27,9 @@
   }
 
   function build(data) {
-    var list = (data && Array.isArray(data.reviews)) ? data.reviews.filter(function (r) { return r && r.text; }) : [];
+    var all = (data && Array.isArray(data.reviews)) ? data.reviews.filter(function (r) { return r && r.text; }) : [];
+    var mine = all.filter(function (r) { return !r.lang || r.lang === MagdaLang; });
+    var list = mine.length ? mine : all;
     if (!list.length) return;
 
     // Summary line: "5.0 ★★★★★ 48 reviews on Google"
@@ -36,7 +38,7 @@
       summary.textContent = "";
       summary.appendChild(el("strong", "", Number(data.rating).toFixed(1)));
       summary.appendChild(stars(data.rating));
-      summary.appendChild(el("span", "", data.count ? data.count + " reviews on Google" : "on Google"));
+      summary.appendChild(el("span", "", data.count ? T("reviewsOnGoogle", data.count) : T("onGoogle")));
       summary.hidden = false;
     }
 
@@ -47,7 +49,7 @@
       var quote = el("blockquote", "", r.text);
       card.appendChild(quote);
       var cap = el("figcaption", "");
-      cap.appendChild(el("strong", "", r.name || "Google reviewer"));
+      cap.appendChild(el("strong", "", r.name || T("googleReviewer")));
       if (r.when) cap.appendChild(el("span", "", r.when));
       card.appendChild(cap);
       track.appendChild(card);
@@ -77,7 +79,7 @@
     sync();
   }
 
-  fetch("reviews.json", { cache: "no-cache" })
+  fetch(window.MagdaPhotos.base + "reviews.json", { cache: "no-cache" })
     .then(function (response) { if (!response.ok) throw new Error("no reviews file"); return response.json(); })
     .then(build)
     .catch(function () { /* leave the section hidden */ });
