@@ -148,7 +148,6 @@ form.quote { display: grid; gap: 1.3rem; }
 .carousel-track::-webkit-scrollbar { display: none; }
 .carousel-track:focus-visible { outline: 3px solid var(--garnet); outline-offset: 4px; }
 .slide { flex: 0 0 100%; margin: 0; scroll-snap-align: center; }
-.slide figcaption { margin-top: .7rem; text-align: center; font-family: var(--display); font-weight: 500; font-size: 1.2rem; color: var(--ink); }
 .carousel-bar { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-top: .8rem; }
 .carousel-controls { display: flex; align-items: center; gap: .6rem; }
 .carousel-btn { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 2px solid var(--garnet); background: var(--paper);

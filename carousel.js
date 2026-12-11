@@ -43,7 +43,7 @@
         frame.appendChild(el("div", "ph", T("photoSoon")));
       }
       figure.appendChild(frame);
-      figure.appendChild(el("figcaption", "", item.caption));
+      // No visible caption on the home page (captions are for the Gallery). The photo keeps its alt text for screen readers.
       track.appendChild(figure);
       slides.push(figure);
     });
