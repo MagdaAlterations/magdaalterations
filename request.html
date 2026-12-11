@@ -37,7 +37,7 @@
             2. Paste it in the value of the hidden "access_key" field below, replacing YOUR_ACCESS_KEY_HERE.
           -->
           <form class="quote" id="quote-form" action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data">
-            <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+            <input type="hidden" name="access_key" value="abb27c62-054d-4491-b854-da445a27af06">
             <input type="hidden" name="subject" value="New quote request from magdaalterations.com">
             <input type="hidden" name="from_name" value="Magda's Designs &amp; Alterations website">
             <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -64,10 +64,12 @@
               <label for="deadline">Deadline <span class="hint">When do you need it finished? An event date is perfect.</span></label>
               <input id="deadline" name="deadline" type="date">
             </div>
+            <!-- Photo upload needs Web3Forms Pro. To enable it later, restore:
             <div class="field">
-              <label for="photo">Photo <span class="hint">Optional. Add a photo of the garment or the style you have in mind.</span></label>
+              <label for="photo">Photo</label>
               <input id="photo" name="attachment" type="file" accept="image/*">
-            </div>
+            </div> -->
+            <p class="hint-note">Have a photo of the garment or the style you want? After you send this request, email it to <a href="mailto:magda@magdaalterations.com">magda@magdaalterations.com</a> and mention your name.</p>
 
             <div><button class="btn" type="submit">Send request</button></div>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>

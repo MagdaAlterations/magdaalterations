@@ -148,3 +148,5 @@ form.quote { display: grid; gap: 1.3rem; }
   .steps, .gallery, .two { grid-template-columns: 1fr; }
   .site-nav { gap: .25rem 1.1rem; }
 }
+
+.hint-note { color: var(--muted); font-size: .98rem; margin: 0; }
