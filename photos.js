@@ -51,7 +51,7 @@ var PHOTO_FOLDER = "photos";
   function readCache() {
     try {
       var saved = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
-      if (saved && Date.now() - saved.time < 5 * 60 * 1000) return saved.files;
+      if (saved && Date.now() - saved.time < 60 * 1000) return saved.files;
     } catch (e) {}
     return null;
   }
@@ -66,7 +66,26 @@ var PHOTO_FOLDER = "photos";
   // load(callback): callback receives a list of {src, caption, featured}, or null when there are no photos yet.
   function load(callback) { loadCaptions(function () { loadPhotos(callback); }); }
 
+  // GitHub can keep listing a photo for a few minutes after it is deleted. Before showing anything,
+  // check each photo really exists (a 404 means it was deleted) so no empty frame is left behind.
+  function onlyExisting(photos, done) {
+    if (!photos.length || typeof fetch !== "function") { done(photos); return; }
+    var checks = photos.map(function (p) {
+      return fetch(p.src, { method: "HEAD" })
+        .then(function (r) { return r.status !== 404 && r.status !== 410; })
+        .catch(function () { return true; });   // offline or blocked: keep the photo
+    });
+    Promise.all(checks).then(function (ok) {
+      done(photos.filter(function (p, i) { return ok[i]; }));
+    });
+  }
+
   function loadPhotos(callback) {
+    var original = callback;
+    callback = function (list) {
+      if (!list) { original(null); return; }
+      onlyExisting(list, function (good) { original(good.length ? good : null); });
+    };
     if (GITHUB_USER.indexOf("YOUR-") === 0 || GITHUB_REPO.indexOf("YOUR-") === 0) { callback(null); return; }
 
     var cached = readCache();
