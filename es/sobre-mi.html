@@ -46,6 +46,24 @@
         </div>
       </div>
     </section>
+    <!-- Testimonios: se llenan desde reviews.json (ver reviews.js). Ocultos hasta que el archivo tenga reseñas. -->
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="reviews-title">Lo que dicen nuestros clientes</h2>
+          <p class="rating" id="reviews-rating" hidden></p>
+        </div>
+        <div class="review-track" id="review-track" tabindex="0" aria-label="Reseñas de clientes"></div>
+        <div class="btn-row review-actions">
+          <a class="btn ghost" id="reviews-all" href="#" target="_blank" rel="noopener" hidden>Leer todas las reseñas en Google</a>
+          <a class="btn ghost" id="reviews-write" href="#" target="_blank" rel="noopener" hidden>Dejar una reseña</a>
+          <div class="review-nav">
+            <button type="button" class="review-arrow" id="reviews-prev" aria-label="Reseñas anteriores" hidden>&#8249;</button>
+            <button type="button" class="review-arrow" id="reviews-next" aria-label="Reseñas siguientes" hidden>&#8250;</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -66,5 +84,6 @@
   </footer>
   <script src="../i18n.js"></script>
   <script src="../site.js"></script>
+  <script src="../reviews.js"></script>
 </body>
 </html>

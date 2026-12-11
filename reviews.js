@@ -1,6 +1,8 @@
 // Home page reviews: shows Google reviews listed in reviews.json.
 // The whole section stays hidden until reviews.json contains at least one review.
 (function () {
+  // Folder of this script, so it works from /es/ and on pages that do not load photos.js.
+  var BASE = (document.currentScript && document.currentScript.src) ? document.currentScript.src.replace(/[^\/]*$/, "") : "";
   var section = document.getElementById("reviews");
   var track = document.getElementById("review-track");
   if (!section || !track) return;
@@ -45,7 +47,7 @@
     track.textContent = "";
     list.forEach(function (r) {
       var card = el("figure", "review");
-      card.appendChild(stars(r.stars || 5));
+      if (r.stars) card.appendChild(stars(r.stars)); // stars only when a review lists them
       var quote = el("blockquote", "", r.text);
       card.appendChild(quote);
       var cap = el("figcaption", "");
@@ -79,7 +81,7 @@
     sync();
   }
 
-  fetch(window.MagdaPhotos.base + "reviews.json", { cache: "no-cache" })
+  fetch(BASE + "reviews.json", { cache: "no-cache" })
     .then(function (response) { if (!response.ok) throw new Error("no reviews file"); return response.json(); })
     .then(build)
     .catch(function () { /* leave the section hidden */ });
