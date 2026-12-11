@@ -293,7 +293,20 @@ dialog#lightbox::backdrop { background: rgba(43, 18, 25, .82); }
   .site-nav > a:not(.nav-cta) { font-size: .84rem; }
 }
 @media (max-width: 560px) {
-  .site-header .wrap::before { content: ""; order: -1; flex-basis: 100%; height: 0; }
-  .lang-switch { order: -2; margin-left: auto; }
-  .site-nav .lang-switch > a, .lang-switch > span { min-height: 2.4rem; min-width: 2.8rem; }
+  /* The EN | ES switch sits at the end of the page-link row, so it costs no extra header height. */
+  .lang-switch { order: 4; flex: none; margin-left: .15rem; }
+  .site-nav .lang-switch > a, .lang-switch > span { min-height: 2.15rem; min-width: 2.15rem; padding: 0 .3rem; font-size: .8rem; }
+}
+@media (max-width: 360px) {
+  .site-nav > a:not(.nav-cta) { font-size: .8rem; }
+  .site-nav .lang-switch > a, .lang-switch > span { min-width: 1.9rem; font-size: .74rem; }
+}
+@media (max-width: 340px) {
+  .site-header .wrap { column-gap: .3rem; padding-inline: 12px; }
+  .site-nav > a:not(.nav-cta) { font-size: .74rem; padding: 0; }
+  .site-nav .lang-switch > a, .lang-switch > span { min-width: 1.7rem; padding: 0 .2rem; font-size: .7rem; letter-spacing: .04em; }
+  .lang-switch { margin-left: 0; }
+}
+@media (max-width: 340px) {
+  .site-nav .nav-cta { padding: .4rem .7rem; font-size: .85rem; }
 }
