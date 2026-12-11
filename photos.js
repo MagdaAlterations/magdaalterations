@@ -2,7 +2,7 @@
 // of the GitHub repo through this file, so the settings below are the only ones to fill in.
 //
 // SETTINGS: fill these in once.
-var GITHUB_USER = MagdaAlterations";
+var GITHUB_USER = "MagdaAlterations";
 var GITHUB_REPO = "magdaalterations";
 var GITHUB_BRANCH = "main";
 var PHOTO_FOLDER = "photos";
