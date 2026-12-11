@@ -214,15 +214,13 @@ dialog#lightbox::backdrop { background: rgba(43, 18, 25, .82); }
 .review-nav:has(.review-arrow[hidden]) { display: none; }
 
 /* ---------- Language switch and Spanish suggestion banner ---------- */
-.topbar { background: var(--paper); }
-.topbar .wrap { display: flex; justify-content: flex-end; padding-block: .6rem .15rem; }
-.lang-switch { display: inline-flex; border: 2px solid var(--garnet); border-radius: 999px; overflow: hidden; background: var(--paper); }
-.lang-switch > a, .lang-switch > span { display: flex; align-items: center; justify-content: center; min-width: 3.1rem; min-height: 2.2rem;
-  padding: 0 .9rem; font-size: .9rem; font-weight: 600; letter-spacing: .08em; text-decoration: none; }
-.lang-switch > a { color: var(--garnet); }
-.lang-switch > a:hover { background: var(--blush); color: var(--garnet-dark); }
+.lang-switch { display: inline-flex; flex: none; border: 2px solid var(--garnet); border-radius: 999px; overflow: hidden; background: var(--paper); }
+.site-nav .lang-switch > a, .lang-switch > span { display: flex; align-items: center; justify-content: center; min-width: 3rem; min-height: 2.6rem;
+  padding: 0 .85rem; border: 0; font-size: .9rem; font-weight: 600; letter-spacing: .08em; text-decoration: none; }
+.site-nav .lang-switch > a { color: var(--garnet); }
+.site-nav .lang-switch > a:hover { background: var(--blush); color: var(--garnet-dark); }
 .lang-switch > [aria-current="true"] { background: var(--garnet); color: var(--white); }
-.lang-switch > a:focus-visible { outline-offset: -5px; border-radius: 999px; }
+.site-nav .lang-switch > a:focus-visible { outline-offset: -5px; border-radius: 999px; }
 .lang-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 1rem; padding: .6rem 3rem .6rem 1rem;
   position: relative; background: var(--blush); border-bottom: var(--stitch); color: var(--ink); font-size: 1rem; }
 .lang-banner .btn { padding: .4rem 1.1rem; font-size: .95rem; }
@@ -256,7 +254,7 @@ dialog#lightbox::backdrop { background: rgba(43, 18, 25, .82); }
   .site-nav { display: contents; }
   .site-nav .nav-cta { order: 2; }
   .site-header .wrap { column-gap: .5rem; }
-  .site-nav a:not(.nav-cta) { order: 4; display: flex; align-items: center; min-height: 44px; padding: 0 .05rem; font-size: .95rem; }
+  .site-nav > a:not(.nav-cta) { order: 4; display: flex; align-items: center; min-height: 44px; padding: 0 .05rem; font-size: .95rem; }
 
   /* Buttons fill the width so they line up with the text above them. */
   .btn-row { flex-direction: column; }
@@ -284,7 +282,7 @@ dialog#lightbox::backdrop { background: rgba(43, 18, 25, .82); }
   .carousel-bar { flex-wrap: wrap; justify-content: center; }
 }
 @media (max-width: 400px) {
-  .site-nav a:not(.nav-cta) { font-size: .9rem; }
+  .site-nav > a:not(.nav-cta) { font-size: .9rem; }
 }
 @media (max-width: 400px) {
   .brand img { height: 68px; }
@@ -293,8 +291,10 @@ dialog#lightbox::backdrop { background: rgba(43, 18, 25, .82); }
 @media (max-width: 340px) {
   .brand img { height: 58px; }
   .site-nav .nav-cta { padding: .45rem .8rem; font-size: .9rem; }
-  .site-nav a:not(.nav-cta) { font-size: .84rem; }
+  .site-nav > a:not(.nav-cta) { font-size: .84rem; }
 }
 @media (max-width: 560px) {
-  .lang-switch > a, .lang-switch > span { min-height: 2.5rem; }
+  .site-header .wrap::before { content: ""; order: -1; flex-basis: 100%; height: 0; }
+  .lang-switch { order: -2; margin-left: auto; }
+  .site-nav .lang-switch > a, .lang-switch > span { min-height: 2.4rem; min-width: 2.8rem; }
 }
