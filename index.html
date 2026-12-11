@@ -40,6 +40,25 @@
       </div>
     </section>
 
+    <!-- Google reviews: filled from reviews.json (see reviews.js). Hidden until the file has reviews. -->
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="reviews-title">Kind words from our clients</h2>
+          <p class="rating" id="reviews-rating" hidden></p>
+        </div>
+        <div class="review-track" id="review-track" tabindex="0" aria-label="Google reviews"></div>
+        <div class="btn-row review-actions">
+          <a class="btn ghost" id="reviews-all" href="#" target="_blank" rel="noopener" hidden>Read all reviews on Google</a>
+          <a class="btn ghost" id="reviews-write" href="#" target="_blank" rel="noopener" hidden>Leave a review</a>
+          <div class="review-nav">
+            <button type="button" class="review-arrow" id="reviews-prev" aria-label="Previous reviews" hidden>&#8249;</button>
+            <button type="button" class="review-arrow" id="reviews-next" aria-label="Next reviews" hidden>&#8250;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section tint">
       <div class="wrap">
         <div class="section-head">
@@ -113,5 +132,6 @@
   <script src="site.js"></script>
   <script src="photos.js"></script>
   <script src="carousel.js"></script>
+  <script src="reviews.js"></script>
 </body>
 </html>
