@@ -177,10 +177,6 @@ form.quote { display: grid; gap: 1.3rem; }
 .carousel-pause:hover { color: var(--garnet-dark); }
 
 /* ---------- Gallery page ---------- */
-.profile { display: flex; align-items: center; gap: clamp(1.2rem, 3vw, 2.5rem); margin-bottom: 2.6rem; }
-.headshot { width: clamp(110px, 16vw, 160px); flex: none; aspect-ratio: 3 / 4; }
-.profile h1 { margin-bottom: .2em; }
-.profile .lede { margin: 0; }
 .thumb { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 999px 999px 6px 6px; }
 .thumb:hover .arch { border-color: var(--rose); }
 .pager { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 2.6rem; }
